@@ -1,8 +1,8 @@
-# Agent Blueprints API CLI
+# Parloa API CLI
 
 [![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-CLI%20generated%20by%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme)
 
-Command-line interface for the Agent Blueprints API.
+Command-line interface for the Parloa API.
 
 This repository publishes releases only and does not accept issues or pull requests. For help, contact Parloa support. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -61,7 +61,12 @@ target=x86_64-unknown-linux-musl
 base=https://github.com/parloa-oss/parloa-cli/releases/latest/download
 curl --proto '=https' --tlsv1.2 -LO "$base/parloa-cli-$target.tar.gz"
 curl --proto '=https' --tlsv1.2 -LO "$base/parloa-cli-$target.tar.gz.sha256"
-shasum -a 256 -c "parloa-cli-$target.tar.gz.sha256"   # or: sha256sum -c
+expected="$(cut -d' ' -f1 "parloa-cli-$target.tar.gz.sha256")  parloa-cli-$target.tar.gz"
+if command -v sha256sum >/dev/null 2>&1; then
+  echo "$expected" | sha256sum -c -
+else
+  echo "$expected" | shasum -a 256 -c
+fi
 tar -xzf "parloa-cli-$target.tar.gz"
 ./parloa-cli-$target/parloa --version
 ```
@@ -155,7 +160,9 @@ parloa <resource> <method> --json '{"key": "value"}'
 
 ## Documentation
 
-Run `parloa --help` for the list of resources, and `parloa <resource> --help` for the methods of a resource and their flags. `parloa --help --format json` prints a machine-readable catalog of every operation.
+See [reference.md](reference.md) for the full command reference, and [CHANGELOG.md](CHANGELOG.md) for the changes in each release.
+
+In the terminal, run `parloa --help` for the list of resources, and `parloa <resource> --help` for the methods of a resource and their flags. `parloa --help --format json` prints a machine-readable catalog of every operation.
 
 ## Base URL resolution
 
