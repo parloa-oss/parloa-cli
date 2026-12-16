@@ -158,6 +158,8 @@ Provide request parameters as flags or as JSON:
 parloa <resource> <method> --json '{"key": "value"}'
 ```
 
+When a `--json` body has fields that the API marks read-only and the command does not accept, such as `id` and `created_at`, the CLI removes them. It names the removed fields on stderr, unless you set `-q`. For most resources, you can then send back a body that a read returned. Other fields stay in the body. When the command lists the fields it accepts, a field that is not in the list still fails, with exit code 3. `--body` is sent as it is.
+
 ## Documentation
 
 See [reference.md](reference.md) for the full command reference, and [CHANGELOG.md](CHANGELOG.md) for the changes in each release.
